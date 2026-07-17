@@ -28,34 +28,34 @@ export default function Hero() {
         <div className={styles.card}>
           <span className="eyebrow">Primera asesoría gratuita</span>
           <div className={styles.cardTitle}>Agenda tu primera conversación</div>
-          <ul className={styles.cardList}>
-            <li>
-              <span className={styles.cardGlyph} aria-hidden="true">◷</span>
-              30 minutos
-            </li>
-            <li>
-              <span className={styles.cardGlyph} aria-hidden="true">✓</span>
-              Sin costo y sin compromiso
-            </li>
-            <li>
-              <span className={styles.cardGlyph} aria-hidden="true">✓</span>
-              Por Google Meet o presencial
-            </li>
-          </ul>
-          <AgendaButton className={`btnSolid ${styles.cardBtn}`}>
-            Ver horarios disponibles
-          </AgendaButton>
-          {site.hasCalendar && (
-            <p className={styles.cardNote}>
-              Agenda segura vía Google Calendar ·{" "}
-              <a
-                href={site.calendarLink !== "" ? site.calendarLink : site.calendarEmbedUrl}
-                target="_blank"
-                rel="noopener"
-              >
-                abrir en pestaña&nbsp;nueva&nbsp;→
-              </a>
-            </p>
+          <div className={styles.cardMeta}>
+            <span className={styles.cardGlyph} aria-hidden="true">◷</span>
+            30 minutos · sin costo · Google Meet o presencial
+          </div>
+          {site.hasCalendar ? (
+            <>
+              <div className={styles.calFrame}>
+                <iframe
+                  className={styles.calIframe}
+                  src={site.calendarEmbedUrl}
+                  title="Agenda tu asesoría gratuita"
+                />
+              </div>
+              <p className={styles.cardNote}>
+                Agenda segura vía Google Calendar ·{" "}
+                <a
+                  href={site.calendarLink !== "" ? site.calendarLink : site.calendarEmbedUrl}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  abrir en pestaña&nbsp;nueva&nbsp;→
+                </a>
+              </p>
+            </>
+          ) : (
+            <AgendaButton className={`btnSolid ${styles.cardBtn}`}>
+              Ver horarios disponibles
+            </AgendaButton>
           )}
         </div>
       </div>

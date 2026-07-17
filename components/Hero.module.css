@@ -65,11 +65,11 @@
 }
 
 .card {
-  width: min(400px, 100%);
+  width: min(470px, 100%);
   background: var(--bg);
   border: 1px solid var(--rule);
   border-top: 3px solid var(--gold);
-  padding: 30px 32px 28px;
+  padding: 26px 28px 22px;
   /* "Flota": bloque sólido desplazado, sin sombras difusas */
   box-shadow: 12px 12px 0 0 var(--gold);
 }
@@ -77,45 +77,56 @@
 .cardTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1.22;
   color: var(--ink);
-  margin-top: 12px;
+  margin-top: 10px;
   text-wrap: balance;
 }
 
-.cardList {
-  list-style: none;
-  margin: 20px 0 24px;
-  padding: 0;
-  display: grid;
-  gap: 11px;
-}
-
-.cardList li {
+.cardMeta {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  font-size: 15px;
+  gap: 9px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--body);
+  margin-top: 8px;
 }
 
 .cardGlyph {
   font-family: var(--font-display);
   color: var(--gold-ink);
-  width: 16px;
   flex: none;
-  text-align: center;
 }
 
-.cardBtn { width: 100%; }
+.cardBtn { width: 100%; margin-top: 18px; }
+
+/* Frame del calendario embebido, recortado para ocultar el logo de
+   Google y el nombre de la cuenta (layout angosto del widget: <600px). */
+.calFrame {
+  margin-top: 16px;
+  height: 480px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--rule);
+  --crop: 118px;
+}
+
+.calIframe {
+  display: block;
+  width: 100%;
+  height: calc(100% + var(--crop));
+  margin-top: calc(var(--crop) * -1);
+  border: 0;
+  background: #fff;
+}
 
 .cardNote {
   font-size: 12px;
   line-height: 1.6;
   color: var(--muted-2);
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   text-align: center;
 }
 
@@ -136,5 +147,18 @@
   .h1 { font-size: 33px; }
   .ctas a,
   .ctas button { width: 100%; }
-  .card { box-shadow: 8px 8px 0 0 var(--gold); }
+  .slot { padding: 40px 16px 46px; }
+  .card {
+    box-shadow: 8px 8px 0 0 var(--gold);
+    padding: 22px 18px 18px;
+  }
+  /* El calendario sangra hasta los bordes de la tarjeta para
+     darle al widget de Google el ancho mínimo que necesita. */
+  .calFrame {
+    margin-left: -18px;
+    margin-right: -18px;
+    border-left: 0;
+    border-right: 0;
+    height: 500px;
+  }
 }
