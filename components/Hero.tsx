@@ -1,5 +1,6 @@
 import { site } from "@/lib/config";
 import AgendaButton from "./AgendaButton";
+import CalendlyEmbed from "./CalendlyEmbed";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -34,15 +35,11 @@ export default function Hero() {
           </div>
           {site.hasCalendar ? (
             <>
-              <div className={styles.calFrame}>
-                <iframe
-                  className={styles.calIframe}
-                  src={site.calendarEmbedUrl}
-                  title="Agenda tu asesoría gratuita"
-                />
+              <div className={styles.calCrop}>
+                <CalendlyEmbed url={site.calendarEmbedUrl} className={styles.calFrame} />
               </div>
               <p className={styles.cardNote}>
-                Agenda segura vía Google Calendar ·{" "}
+                Agenda segura vía Calendly ·{" "}
                 <a
                   href={site.calendarLink !== "" ? site.calendarLink : site.calendarEmbedUrl}
                   target="_blank"

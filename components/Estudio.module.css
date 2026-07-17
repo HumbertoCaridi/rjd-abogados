@@ -13,7 +13,7 @@
 
 .monogram {
   width: 220px;
-  height: 260px;
+  height: 220px;
   background: var(--ink);
   position: relative;
   overflow: hidden;
@@ -41,9 +41,12 @@
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: 14px;
-  letter-spacing: 0.42em;
+  /* Letter-spacing calibrado para que el ancho visible de "ABOGADOS"
+     iguale el de "RJD" (162.45px); margin-right cancela el espaciado
+     que el navegador añade tras la última letra. */
+  letter-spacing: 11.5625px;
   margin-top: 10px;
-  padding-left: 0.42em;
+  margin-right: -11.5625px;
 }
 
 .caption {

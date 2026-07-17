@@ -1,3 +1,4 @@
+import AgendaButton from "./AgendaButton";
 import styles from "./Divorcios.module.css";
 
 const TIPOS = [
@@ -52,9 +53,9 @@ export default function Divorcios() {
       </div>
 
       <div className={styles.ctaRow}>
-        <a className={`btnSolid ${styles.cta}`} href="/#contacto">
+        <AgendaButton className={`btnSolid ${styles.cta}`}>
           Consulta cuál es tu caso — gratis
-        </a>
+        </AgendaButton>
         <span className={styles.ctaNote}>
           También tramitamos pensiones de alimentos, tuición y relación directa y regular.
         </span>

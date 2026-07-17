@@ -10,16 +10,24 @@ const email = process.env.NEXT_PUBLIC_EMAIL ?? "hcaridi@gmail.com";
 
 /** Mensaje precargado al abrir la conversación de WhatsApp. */
 const whatsappMessage =
-  process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ?? "Hola RJD de Abogados";
+  process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ?? "Hola RJD Abogados";
 
-/** URL embebible del widget de calendario (iframe del hero). */
+/**
+ * URL embebible del widget de Calendly (hero + modal), con los parámetros
+ * de color de Calendly ajustados a la paleta de la marca (oro/crema/ink)
+ * para que el widget se sienta parte del sitio. hide_event_type_details y
+ * hide_gdpr_banner son parámetros oficiales de Calendly: ocultan el bloque
+ * de nombre/descripción/duración y el aviso de cookies en TODOS los pasos
+ * del flujo (fecha, hora, formulario) — más robusto que recortar con CSS,
+ * que solo calzaba con un paso a la vez.
+ */
 const calendarEmbedUrl =
   process.env.NEXT_PUBLIC_CALENDAR_URL ??
-  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3JdNBgma28OXigamVzCQHZKOv13yJ8tneJ3czTCTAQ0nfIXHJEOBUFN51nrCDiqRwPtSi2MyBJ?gv=true";
+  "https://calendly.com/hcaridi/rjdabogados-30min?primary_color=d3a221&text_color=2a2420&background_color=faf5ea&locale=es&hide_event_type_details=1&hide_gdpr_banner=1";
 
-/** Link corto de agendamiento (destino de los botones "Agendar", pestaña nueva). */
+/** Link de agendamiento (destino de los botones "Agendar", pestaña nueva). */
 const calendarLink =
-  process.env.NEXT_PUBLIC_CALENDAR_LINK ?? "https://calendar.app.google/WLQUWfALHFjebaah9";
+  process.env.NEXT_PUBLIC_CALENDAR_LINK ?? "https://calendly.com/hcaridi/rjdabogados-30min";
 
 const agendaDestination = calendarLink !== "" ? calendarLink : calendarEmbedUrl;
 

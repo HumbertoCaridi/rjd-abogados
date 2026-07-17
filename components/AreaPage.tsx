@@ -42,9 +42,7 @@ export default function AreaPage({ area }: { area: Area }) {
             <a href="/#proceso">Conoce cómo trabajamos →</a>
           </p>
         </div>
-        <a className="btnSolid" href="/#contacto">
-          Agenda tu asesoría gratuita
-        </a>
+        <AgendaButton className="btnSolid">Agenda tu asesoría gratuita</AgendaButton>
       </section>
     </main>
   );

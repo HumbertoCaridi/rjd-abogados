@@ -102,24 +102,22 @@
 
 .cardBtn { width: 100%; margin-top: 18px; }
 
-/* Frame del calendario embebido, recortado para ocultar el logo de
-   Google y el nombre de la cuenta (layout angosto del widget: <600px). */
-.calFrame {
+/* Frame del widget de Calendly embebido — coloreado vía parámetros de
+   URL (ver lib/config.ts) para calzar con la paleta de la marca.
+   Sin overflow:hidden: en iOS/WebKit un iframe dentro de un contenedor
+   con overflow:hidden puede quedar sin responder al tap. El iframe mide
+   height:100% (= la altura del contenedor), así que no desborda igual. */
+.calCrop {
   margin-top: 16px;
   height: 480px;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--rule);
-  --crop: 118px;
+  background: var(--bg);
+  position: relative;
 }
 
-.calIframe {
+.calFrame {
   display: block;
   width: 100%;
-  height: calc(100% + var(--crop));
-  margin-top: calc(var(--crop) * -1);
-  border: 0;
-  background: #fff;
+  height: 100%;
 }
 
 .cardNote {
@@ -152,13 +150,9 @@
     box-shadow: 8px 8px 0 0 var(--gold);
     padding: 22px 18px 18px;
   }
-  /* El calendario sangra hasta los bordes de la tarjeta para
-     darle al widget de Google el ancho mínimo que necesita. */
-  .calFrame {
+  .calCrop {
     margin-left: -18px;
     margin-right: -18px;
-    border-left: 0;
-    border-right: 0;
-    height: 500px;
+    height: 560px;
   }
 }
