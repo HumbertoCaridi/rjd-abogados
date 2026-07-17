@@ -102,26 +102,13 @@
 
 .cardBtn { width: 100%; margin-top: 18px; }
 
-/* Frame del calendario embebido, recortado para ocultar el logo de
-   Google, el nombre de la cuenta y el bloque de detalles/descripción
-   (layout angosto del widget: <600px), dejando directo el selector
-   de horario. */
+/* Frame del widget de Calendly embebido — coloreado vía parámetros de
+   URL (ver lib/config.ts) para calzar con la paleta de la marca. */
 .calFrame {
   margin-top: 16px;
-  height: 480px;
+  height: 680px;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--rule);
-  --crop: 385px;
-}
-
-.calIframe {
-  display: block;
-  width: 100%;
-  height: calc(100% + var(--crop));
-  margin-top: calc(var(--crop) * -1);
-  border: 0;
-  background: #fff;
+  background: var(--bg);
 }
 
 .cardNote {
@@ -154,13 +141,9 @@
     box-shadow: 8px 8px 0 0 var(--gold);
     padding: 22px 18px 18px;
   }
-  /* El calendario sangra hasta los bordes de la tarjeta para
-     darle al widget de Google el ancho mínimo que necesita. */
   .calFrame {
     margin-left: -18px;
     margin-right: -18px;
-    border-left: 0;
-    border-right: 0;
-    height: 500px;
+    height: 640px;
   }
 }

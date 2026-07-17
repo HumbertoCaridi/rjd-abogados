@@ -15,7 +15,7 @@ Abre <http://localhost:3000>.
 
 ## Configuración (todo conectable por env vars)
 
-Los datos reales del cliente (teléfono, correo, calendario de Google) vienen como defaults en
+Los datos reales del cliente (teléfono, correo, calendario de Calendly) vienen como defaults en
 `lib/config.ts`, así que el sitio funciona sin configurar nada. Para sobreescribirlos o
 conectar el formulario, copia `.env.example` a `.env.local`:
 
@@ -23,9 +23,9 @@ conectar el formulario, copia `.env.example` a `.env.local`:
 |---|---|
 | `NEXT_PUBLIC_PHONE` | Teléfono mostrado en el sitio; alimenta el link de WhatsApp (`wa.me`). |
 | `NEXT_PUBLIC_EMAIL` | Correo mostrado; alimenta el `mailto:`. |
-| `NEXT_PUBLIC_WHATSAPP_MESSAGE` | Mensaje precargado al abrir la conversación de WhatsApp (default: "Hola RJD de Abogados"). |
-| `NEXT_PUBLIC_CALENDAR_URL` | URL **embebible** del calendario (Google Calendar Appointment Schedule con `?gv=true`); es el iframe del hero. Vacía → placeholder y botones al formulario. |
-| `NEXT_PUBLIC_CALENDAR_LINK` | Link corto de agendamiento (`calendar.app.google/...`); destino de los botones "Agendar asesoría gratuita" en pestaña nueva. |
+| `NEXT_PUBLIC_WHATSAPP_MESSAGE` | Mensaje precargado al abrir la conversación de WhatsApp (default: "Hola RJD Abogados"). |
+| `NEXT_PUBLIC_CALENDAR_URL` | URL **embebible** de Calendly (con `primary_color`/`text_color`/`background_color` calzados a la marca); es el widget del hero y del modal. Vacía → botones al formulario. |
+| `NEXT_PUBLIC_CALENDAR_LINK` | Link de agendamiento (`calendly.com/...`); destino de los botones "Agendar asesoría gratuita" en pestaña nueva. |
 | `CONTACT_WEBHOOK_URL` | **Formulario, opción A:** el endpoint `/api/contact` reenvía el JSON a este webhook (CRM, Zapier, Make…). |
 | `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (+ `CONTACT_FROM_EMAIL`) | **Formulario, opción B:** envío por correo vía Resend. |
 
@@ -33,7 +33,7 @@ Sin backend configurado, el formulario funciona igual (loguea en el servidor y m
 estado de éxito), útil para desarrollo.
 
 - Formulario: `components/Contacto.tsx` (cliente: loading / éxito / error) + `app/api/contact/route.ts` (entrega).
-- Widget de calendario: `components/Hero.tsx` + `lib/config.ts`.
+- Widget de calendario: `components/CalendlyEmbed.tsx` (usado por `Hero.tsx` y `AgendaModal.tsx`) + `lib/config.ts`. El script de Calendly se carga una vez en `app/layout.tsx`.
 
 ## Estructura
 

@@ -9,8 +9,8 @@
 }
 
 .panel {
-  width: min(760px, 100%);
-  height: min(680px, 92vh);
+  width: min(900px, 100%);
+  height: min(720px, 92vh);
   background: #fff;
   border-top: 3px solid var(--gold);
   display: flex;
@@ -66,29 +66,16 @@
   flex: 1;
   overflow: hidden;
   position: relative;
-  /* Recorte superior del widget de Google: oculta la fila con el logo de
-     Google Calendar y el avatar/nombre de la cuenta. Ajustable. */
-  --crop: 64px;
 }
 
-.iframe {
-  display: block;
+.embed {
   width: 100%;
-  height: calc(100% + var(--crop));
-  margin-top: calc(var(--crop) * -1);
-  border: 0;
-  background: #fff;
+  height: 100%;
 }
 
 @media (max-width: 640px) {
   .overlay { padding: 0; }
   .panel { width: 100%; height: 100%; }
-}
-
-/* ≤600px el widget de Google apila el bloque avatar/nombre en su propia
-   fila (más alta): recorte mayor para ocultarlo sin cortar el título. */
-@media (max-width: 600px) {
-  .body { --crop: 118px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

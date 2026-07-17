@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { site } from "@/lib/config";
+import CalendlyEmbed from "./CalendlyEmbed";
 import styles from "./AgendaModal.module.css";
 
 const AgendaContext = createContext<{ openAgenda: () => void }>({
@@ -76,11 +77,7 @@ export function AgendaProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
             <div className={styles.body}>
-              <iframe
-                className={styles.iframe}
-                src={site.calendarEmbedUrl}
-                title="Calendario de agendamiento"
-              />
+              <CalendlyEmbed url={site.calendarEmbedUrl} className={styles.embed} />
             </div>
           </div>
         </div>
