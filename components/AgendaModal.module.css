@@ -68,14 +68,20 @@
   position: relative;
 }
 
+/* .embed se desplaza hacia arriba para ocultar el encabezado de
+   Calendly (nombre/descripción) y arrancar en el selector de fecha. */
 .embed {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: calc(100% + var(--crop));
+  margin-top: calc(var(--crop) * -1);
+  --crop: 400px;
 }
 
 @media (max-width: 640px) {
   .overlay { padding: 0; }
   .panel { width: 100%; height: 100%; }
+  .embed { --crop: 380px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

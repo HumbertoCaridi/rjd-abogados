@@ -35,7 +35,9 @@ export default function Hero() {
           </div>
           {site.hasCalendar ? (
             <>
-              <CalendlyEmbed url={site.calendarEmbedUrl} className={styles.calFrame} />
+              <div className={styles.calCrop}>
+                <CalendlyEmbed url={site.calendarEmbedUrl} className={styles.calFrame} />
+              </div>
               <p className={styles.cardNote}>
                 Agenda segura vía Calendly ·{" "}
                 <a
