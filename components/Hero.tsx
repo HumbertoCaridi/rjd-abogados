@@ -1,4 +1,5 @@
 import { site } from "@/lib/config";
+import AgendaButton from "./AgendaButton";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -15,14 +16,7 @@ export default function Hero() {
           tecnicismos.
         </p>
         <div className={styles.ctas}>
-          <a
-            className="btnSolid"
-            href={site.agendaLink}
-            target={site.agendaTarget}
-            rel="noopener"
-          >
-            Agendar asesoría gratuita
-          </a>
+          <AgendaButton className="btnSolid">Agendar asesoría gratuita</AgendaButton>
           <a className="btnOutline" href={site.waLink} target="_blank" rel="noopener">
             Escribirnos por WhatsApp
           </a>
@@ -31,24 +25,39 @@ export default function Hero() {
       </div>
 
       <div className={styles.slot}>
-        {site.hasCalendar ? (
-          <iframe
-            className={styles.iframe}
-            src={site.calendarEmbedUrl}
-            title="Agenda tu asesoría gratuita"
-          />
-        ) : (
-          <div className={styles.placeholder}>
-            <div className={styles.phIcon} aria-hidden="true">
-              ◷
-            </div>
-            <div className={styles.phTitle}>Agenda aquí tu asesoría gratuita</div>
-            <div className={styles.phNote}>
-              Widget de calendario — configura NEXT_PUBLIC_CALENDAR_URL (Calendly, Google
-              Calendar, etc.) y queda embebido en este espacio.
-            </div>
-          </div>
-        )}
+        <div className={styles.card}>
+          <span className="eyebrow">Primera asesoría gratuita</span>
+          <div className={styles.cardTitle}>Agenda tu primera conversación</div>
+          <ul className={styles.cardList}>
+            <li>
+              <span className={styles.cardGlyph} aria-hidden="true">◷</span>
+              30 minutos
+            </li>
+            <li>
+              <span className={styles.cardGlyph} aria-hidden="true">✓</span>
+              Sin costo y sin compromiso
+            </li>
+            <li>
+              <span className={styles.cardGlyph} aria-hidden="true">✓</span>
+              Por Google Meet o presencial
+            </li>
+          </ul>
+          <AgendaButton className={`btnSolid ${styles.cardBtn}`}>
+            Ver horarios disponibles
+          </AgendaButton>
+          {site.hasCalendar && (
+            <p className={styles.cardNote}>
+              Agenda segura vía Google Calendar ·{" "}
+              <a
+                href={site.calendarLink !== "" ? site.calendarLink : site.calendarEmbedUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                abrir en pestaña&nbsp;nueva&nbsp;→
+              </a>
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

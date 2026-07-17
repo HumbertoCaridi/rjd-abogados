@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { site } from "@/lib/config";
+import AgendaButton from "./AgendaButton";
 import styles from "./Header.module.css";
 
 const NAV_LINKS = [
@@ -33,14 +33,7 @@ export default function Header() {
               </Link>
             ))}
           </div>
-          <a
-            className={styles.cta}
-            href={site.agendaLink}
-            target={site.agendaTarget}
-            rel="noopener"
-          >
-            Agenda tu asesoría gratuita
-          </a>
+          <AgendaButton className={styles.cta}>Agenda tu asesoría gratuita</AgendaButton>
         </nav>
 
         <button
@@ -63,15 +56,9 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <a
-            className={styles.mobileCta}
-            href={site.agendaLink}
-            target={site.agendaTarget}
-            rel="noopener"
-            onClick={() => setOpen(false)}
-          >
+          <AgendaButton className={styles.mobileCta} onClick={() => setOpen(false)}>
             Agenda tu asesoría gratuita
-          </a>
+          </AgendaButton>
         </nav>
       )}
     </header>

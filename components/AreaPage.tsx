@@ -1,5 +1,6 @@
 import { site } from "@/lib/config";
 import type { Area } from "@/lib/areas";
+import AgendaButton from "./AgendaButton";
 import styles from "./AreaPage.module.css";
 
 export default function AreaPage({ area }: { area: Area }) {
@@ -12,14 +13,7 @@ export default function AreaPage({ area }: { area: Area }) {
         <h1 className={styles.h1}>{area.h1}</h1>
         <p className={styles.lead}>{area.intro}</p>
         <div className={styles.ctas}>
-          <a
-            className="btnSolid"
-            href={site.agendaLink}
-            target={site.agendaTarget}
-            rel="noopener"
-          >
-            Agendar asesoría gratuita
-          </a>
+          <AgendaButton className="btnSolid">Agendar asesoría gratuita</AgendaButton>
           <a className="btnOutline" href={site.waLink} target="_blank" rel="noopener">
             Escribirnos por WhatsApp
           </a>

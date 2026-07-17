@@ -48,65 +48,75 @@
   margin-top: 18px;
 }
 
+/* --- Slot derecho: fondo rayado + tarjeta flotante --- */
+
 .slot {
-  position: relative;
-  overflow: hidden;
   background: var(--bg-alt);
-  border-left: 1px solid var(--rule);
-  min-height: 560px;
-}
-
-.iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px;
-  background: repeating-linear-gradient(
+  background-image: repeating-linear-gradient(
     135deg,
-    rgba(211, 162, 33, 0.06) 0 2px,
+    rgba(211, 162, 33, 0.07) 0 2px,
     transparent 2px 16px
   );
+  border-left: 1px solid var(--rule);
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  padding: 56px 44px;
 }
 
-.phIcon {
-  width: 52px;
-  height: 52px;
-  border: 2px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 24px;
-  color: var(--gold);
+.card {
+  width: min(400px, 100%);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--gold);
+  padding: 30px 32px 28px;
+  /* "Flota": bloque sólido desplazado, sin sombras difusas */
+  box-shadow: 12px 12px 0 0 var(--gold);
 }
 
-.phTitle {
+.cardTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 22px;
+  font-size: 25px;
+  line-height: 1.22;
   color: var(--ink);
-  margin-top: 20px;
+  margin-top: 12px;
+  text-wrap: balance;
 }
 
-.phNote {
-  font-size: 14px;
+.cardList {
+  list-style: none;
+  margin: 20px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.cardList li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.cardGlyph {
+  font-family: var(--font-display);
+  color: var(--gold-ink);
+  width: 16px;
+  flex: none;
+  text-align: center;
+}
+
+.cardBtn { width: 100%; }
+
+.cardNote {
+  font-size: 12px;
   line-height: 1.6;
   color: var(--muted-2);
-  margin-top: 10px;
-  max-width: 280px;
+  margin: 14px 0 0;
+  text-align: center;
 }
 
 @media (max-width: 980px) {
@@ -117,11 +127,14 @@
   .slot {
     border-left: 0;
     border-top: 1px solid var(--rule);
-    min-height: 520px;
+    min-height: 0;
+    padding: 48px 24px 52px;
   }
 }
 
 @media (max-width: 560px) {
   .h1 { font-size: 33px; }
-  .ctas a { width: 100%; }
+  .ctas a,
+  .ctas button { width: 100%; }
+  .card { box-shadow: 8px 8px 0 0 var(--gold); }
 }

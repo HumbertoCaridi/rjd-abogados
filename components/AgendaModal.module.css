@@ -1,0 +1,96 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(42, 36, 32, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.panel {
+  width: min(760px, 100%);
+  height: min(680px, 92vh);
+  background: #fff;
+  border-top: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  animation: panelIn 0.18s ease;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.newTab {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+}
+.close:hover { color: var(--gold-ink-hover); }
+
+.body {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  /* Recorte superior del widget de Google: oculta la fila con el logo de
+     Google Calendar y el avatar/nombre de la cuenta. Ajustable. */
+  --crop: 64px;
+}
+
+.iframe {
+  display: block;
+  width: 100%;
+  height: calc(100% + var(--crop));
+  margin-top: calc(var(--crop) * -1);
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .overlay { padding: 0; }
+  .panel { width: 100%; height: 100%; }
+}
+
+/* ≤600px el widget de Google apila el bloque avatar/nombre en su propia
+   fila (más alta): recorte mayor para ocultarlo sin cortar el título. */
+@media (max-width: 600px) {
+  .body { --crop: 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+}

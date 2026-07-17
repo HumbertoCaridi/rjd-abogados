@@ -3,6 +3,7 @@ import { Spectral, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { AgendaProvider } from "@/components/AgendaModal";
 
 const spectral = Spectral({
   variable: "--font-spectral",
@@ -37,10 +38,12 @@ export default function RootLayout({
       className={`${spectral.variable} ${instrumentSans.variable}`}
     >
       <body>
-        <div className="brandbar" aria-hidden="true" />
-        <Header />
-        {children}
-        <Footer />
+        <AgendaProvider>
+          <div className="brandbar" aria-hidden="true" />
+          <Header />
+          {children}
+          <Footer />
+        </AgendaProvider>
       </body>
     </html>
   );
