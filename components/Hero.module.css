@@ -104,12 +104,12 @@
 
 /* Frame del widget de Calendly embebido — coloreado vía parámetros de
    URL (ver lib/config.ts) para calzar con la paleta de la marca.
-   hide_event_type_details=1 (en la URL) ya oculta el nombre/descripción
-   de Calendly en todos los pasos, así que no hace falta recortar nada. */
+   Sin overflow:hidden: en iOS/WebKit un iframe dentro de un contenedor
+   con overflow:hidden puede quedar sin responder al tap. El iframe mide
+   height:100% (= la altura del contenedor), así que no desborda igual. */
 .calCrop {
   margin-top: 16px;
   height: 480px;
-  overflow: hidden;
   background: var(--bg);
   position: relative;
 }
