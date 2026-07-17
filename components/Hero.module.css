@@ -103,14 +103,16 @@
 .cardBtn { width: 100%; margin-top: 18px; }
 
 /* Frame del calendario embebido, recortado para ocultar el logo de
-   Google y el nombre de la cuenta (layout angosto del widget: <600px). */
+   Google, el nombre de la cuenta y el bloque de detalles/descripción
+   (layout angosto del widget: <600px), dejando directo el selector
+   de horario. */
 .calFrame {
   margin-top: 16px;
   height: 480px;
   overflow: hidden;
   background: #fff;
   border: 1px solid var(--rule);
-  --crop: 118px;
+  --crop: 385px;
 }
 
 .calIframe {
