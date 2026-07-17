@@ -104,12 +104,11 @@
 
 /* Frame del widget de Calendly embebido — coloreado vía parámetros de
    URL (ver lib/config.ts) para calzar con la paleta de la marca.
-   .calCrop es la ventana visible; .calFrame es más alto y se desplaza
-   hacia arriba para ocultar el encabezado (nombre/descripción) de
-   Calendly y arrancar directo en el selector de fecha. */
+   hide_event_type_details=1 (en la URL) ya oculta el nombre/descripción
+   de Calendly en todos los pasos, así que no hace falta recortar nada. */
 .calCrop {
   margin-top: 16px;
-  height: 680px;
+  height: 480px;
   overflow: hidden;
   background: var(--bg);
   position: relative;
@@ -118,9 +117,7 @@
 .calFrame {
   display: block;
   width: 100%;
-  height: calc(100% + var(--crop));
-  margin-top: calc(var(--crop) * -1);
-  --crop: 378px;
+  height: 100%;
 }
 
 .cardNote {
@@ -156,7 +153,6 @@
   .calCrop {
     margin-left: -18px;
     margin-right: -18px;
-    height: 640px;
+    height: 560px;
   }
-  .calFrame { --crop: 300px; }
 }

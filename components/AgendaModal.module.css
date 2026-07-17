@@ -9,8 +9,8 @@
 }
 
 .panel {
-  width: min(900px, 100%);
-  height: min(720px, 92vh);
+  width: min(760px, 100%);
+  height: min(640px, 92vh);
   background: #fff;
   border-top: 3px solid var(--gold);
   display: flex;
@@ -68,20 +68,15 @@
   position: relative;
 }
 
-/* .embed se desplaza hacia arriba para ocultar el encabezado de
-   Calendly (nombre/descripción) y arrancar en el selector de fecha. */
 .embed {
   display: block;
   width: 100%;
-  height: calc(100% + var(--crop));
-  margin-top: calc(var(--crop) * -1);
-  --crop: 400px;
+  height: 100%;
 }
 
 @media (max-width: 640px) {
   .overlay { padding: 0; }
   .panel { width: 100%; height: 100%; }
-  .embed { --crop: 380px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
