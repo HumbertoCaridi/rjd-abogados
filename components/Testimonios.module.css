@@ -1,0 +1,45 @@
+.section {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 76px 60px;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold-soft);
+  margin-bottom: 44px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.card {
+  border-top: 3px solid var(--gold);
+  padding-top: 24px;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--bg);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.author {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--footer-text);
+  margin-top: 20px;
+}
+
+@media (max-width: 980px) {
+  .section { padding: 60px 24px; }
+  .eyebrow { margin-bottom: 30px; }
+  .grid { grid-template-columns: 1fr; gap: 30px; }
+}

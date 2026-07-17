@@ -1,0 +1,116 @@
+.hero {
+  padding: 76px 60px 56px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.eyebrowRow { margin-bottom: 24px; }
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  max-width: 700px;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 22px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--body);
+  max-width: 620px;
+  text-wrap: pretty;
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.services {
+  padding: 0 60px;
+}
+
+.list { max-width: 1000px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 0.42fr 1fr;
+  gap: 36px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.rowHead {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--gold-num);
+}
+
+.rowTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.row p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body-2);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.cta {
+  margin: 64px 60px 76px;
+  background: var(--bg-alt);
+  border-top: 3px solid var(--gold);
+  padding: 40px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.ctaTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.ctaText {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body-2);
+  margin: 10px 0 0;
+  max-width: 520px;
+}
+
+@media (max-width: 980px) {
+  .hero { padding: 56px 24px 44px; }
+  .h1 { font-size: 34px; }
+  .lead { font-size: 16px; }
+  .services { padding: 0 24px; }
+  .row { grid-template-columns: 1fr; gap: 12px; padding: 26px 0; }
+  .row p { font-size: 16px; }
+  .cta { margin: 44px 24px 60px; padding: 30px 24px; }
+}

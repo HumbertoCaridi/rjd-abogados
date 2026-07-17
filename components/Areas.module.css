@@ -1,0 +1,149 @@
+.head {
+  padding: 76px 60px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 600px;
+}
+
+.headNote {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body-2);
+  max-width: 340px;
+  margin: 0;
+}
+
+/* --- Tarjeta destacada: Familia --- */
+.featured {
+  display: block;
+  margin: 0 60px;
+  background: var(--bg-alt);
+  border-top: 3px solid var(--gold);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+.featured:hover { color: var(--ink); background: #efe4cd; }
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: 0.5fr 1fr 0.8fr;
+  gap: 40px;
+  padding: 38px 44px;
+  align-items: center;
+}
+
+.featuredTag {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--gold-num);
+}
+
+.featuredTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+.featuredDesc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body);
+  margin: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--body);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 7px 13px;
+}
+
+/* --- Retícula de 3 --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 60px 76px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.card {
+  padding: 34px 30px;
+  border-right: 1px solid var(--rule);
+  color: var(--ink);
+}
+.card:last-child { border-right: none; }
+.card:hover { color: var(--ink); background: rgba(243, 234, 216, 0.5); }
+
+.cardNum {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--gold-num);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.cardDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.cardLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-ink);
+  margin-top: 16px;
+}
+.card:hover .cardLink { color: var(--gold-ink-hover); }
+
+@media (max-width: 980px) {
+  .head { padding: 60px 24px 0; margin-bottom: 28px; }
+  .h2 { font-size: 30px; }
+  .featured { margin: 0 24px; }
+  .featuredGrid { grid-template-columns: 1fr; gap: 18px; padding: 28px 24px; }
+  .chips { justify-content: flex-start; }
+  .grid { grid-template-columns: 1fr; margin: 0 24px 60px; }
+  .card {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 26px 0;
+  }
+  .card:last-child { border-bottom: none; }
+  .cardDesc { font-size: 16px; }
+}

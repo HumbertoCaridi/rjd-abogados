@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RJD Abogados — Sitio web (Next.js)
 
-## Getting Started
+Landing de RJD Abogados recreada pixel-perfect desde el handoff de diseño
+(`design_handoff_rjd_abogados`), más las 4 páginas de área. Next.js (App Router) +
+TypeScript + CSS Modules.
 
-First, run the development server:
+## Correr en desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuración (todo conectable por env vars)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Los datos reales del cliente (teléfono, correo, calendario de Google) vienen como defaults en
+`lib/config.ts`, así que el sitio funciona sin configurar nada. Para sobreescribirlos o
+conectar el formulario, copia `.env.example` a `.env.local`:
 
-## Learn More
+| Variable | Qué hace |
+|---|---|
+| `NEXT_PUBLIC_PHONE` | Teléfono mostrado en el sitio; alimenta el link de WhatsApp (`wa.me`). |
+| `NEXT_PUBLIC_EMAIL` | Correo mostrado; alimenta el `mailto:`. |
+| `NEXT_PUBLIC_WHATSAPP_MESSAGE` | Mensaje precargado al abrir la conversación de WhatsApp (default: "Hola RJD de Abogados"). |
+| `NEXT_PUBLIC_CALENDAR_URL` | URL **embebible** del calendario (Google Calendar Appointment Schedule con `?gv=true`); es el iframe del hero. Vacía → placeholder y botones al formulario. |
+| `NEXT_PUBLIC_CALENDAR_LINK` | Link corto de agendamiento (`calendar.app.google/...`); destino de los botones "Agendar asesoría gratuita" en pestaña nueva. |
+| `CONTACT_WEBHOOK_URL` | **Formulario, opción A:** el endpoint `/api/contact` reenvía el JSON a este webhook (CRM, Zapier, Make…). |
+| `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (+ `CONTACT_FROM_EMAIL`) | **Formulario, opción B:** envío por correo vía Resend. |
 
-To learn more about Next.js, take a look at the following resources:
+Sin backend configurado, el formulario funciona igual (loguea en el servidor y muestra el
+estado de éxito), útil para desarrollo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Formulario: `components/Contacto.tsx` (cliente: loading / éxito / error) + `app/api/contact/route.ts` (entrega).
+- Widget de calendario: `components/Hero.tsx` + `lib/config.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura
 
-## Deploy on Vercel
+```
+app/
+  page.tsx            Landing (secciones en components/)
+  familia/  laboral/  penal/  bienes-raices/   Páginas de área
+  api/contact/route.ts                          Endpoint del formulario
+components/           Una sección por componente + CSS Module
+lib/config.ts         Teléfono, correo, calendario (env + defaults del handoff)
+lib/areas.ts          Contenido de las páginas de área
+app/globals.css       Design tokens del handoff (paleta, tipografía, patrones)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pendientes de contenido (placeholders del handoff)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Nombre real del abogado y credenciales (hoy: "Rodrigo J. Díaz").
+- Cifras reales (+15 años, +500 casos).
+- Testimonios reales, con consentimiento (`components/Testimonios.tsx`).
+- URL definitiva del calendario.
+- Textos legales revisados por el abogado.
+
+## Deploy
+
+Pensado para Vercel: `vercel deploy` o conectar el repo. Configurar las env vars del punto
+anterior en el proyecto.

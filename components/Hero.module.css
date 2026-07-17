@@ -1,0 +1,127 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+.copy {
+  padding: 84px 54px 84px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+}
+
+.eyebrowRow { margin-bottom: 24px; }
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--body);
+  max-width: 470px;
+  text-wrap: pretty;
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.note {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-2);
+  margin-top: 18px;
+}
+
+.slot {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border-left: 1px solid var(--rule);
+  min-height: 560px;
+}
+
+.iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(211, 162, 33, 0.06) 0 2px,
+    transparent 2px 16px
+  );
+}
+
+.phIcon {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.phTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+  margin-top: 20px;
+}
+
+.phNote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-2);
+  margin-top: 10px;
+  max-width: 280px;
+}
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; }
+  .copy { padding: 56px 24px; }
+  .h1 { font-size: 38px; }
+  .lead { font-size: 16px; }
+  .slot {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .h1 { font-size: 33px; }
+  .ctas a { width: 100%; }
+}
